@@ -1,0 +1,196 @@
+// Module 04 — TCP/IP Attacks
+QUESTIONS["04"] = [
+  {
+    q: "What is the core mechanism behind a TCP SYN flood attack?",
+    options: [
+      "Sending a single very large packet to crash the server",
+      "Sending many SYN packets without ever completing the handshake, exhausting the server's half-open connection table",
+      "Flooding the server with valid, completed connections",
+      "Sending malformed DNS queries",
+    ],
+    answer: 1,
+    explain: "A SYN flood sends numerous SYN packets and never sends the final ACK, leaving many half-open connections that consume the server's limited connection backlog.",
+  },
+  {
+    q: "Why do attackers typically spoof the source IP address in a SYN flood?",
+    options: [
+      "To make the attack faster",
+      "To hide their real identity and to prevent the server's SYN-ACK responses from ever reaching a real host that would send a RST to clean up the half-open state",
+      "Spoofing is required by the TCP protocol",
+      "To bypass DNS resolution",
+    ],
+    answer: 1,
+    explain: "Spoofing hides the attacker and also means SYN-ACKs go to random/nonexistent hosts, so nothing resets the connection attempt, keeping the half-open entries alive longer.",
+  },
+  {
+    q: "What server-side resource does a SYN flood primarily exhaust?",
+    options: [
+      "Disk storage space",
+      "The connection backlog queue that tracks half-open (SYN-received) connections",
+      "DNS cache entries",
+      "ARP table entries",
+    ],
+    answer: 1,
+    explain: "Servers maintain a limited-size backlog queue for connections in the SYN-received state; flooding it with fake attempts prevents legitimate new connections from being accepted.",
+  },
+  {
+    q: "What is a 'SYN cookie' and how does it defend against SYN flooding?",
+    options: [
+      "A browser cookie that tracks TCP sessions",
+      "A technique where the server encodes connection state into the SYN-ACK's sequence number instead of storing it, avoiding the need to hold half-open state at all",
+      "A firewall rule that blocks all SYN packets",
+      "A method for encrypting the TCP handshake",
+    ],
+    answer: 1,
+    explain: "SYN cookies let the server avoid allocating backlog-queue space for unconfirmed connections — the necessary state is cryptographically encoded in the SYN-ACK sequence number and only reconstructed if the final ACK actually arrives.",
+  },
+  {
+    q: "What is the difference between blind IP spoofing and on-path spoofing in the context of attacks?",
+    options: [
+      "There is no difference",
+      "Blind spoofing means the attacker cannot see the victim's replies (must guess values like sequence numbers); on-path spoofing means the attacker can observe traffic directly",
+      "Blind spoofing only works on wireless networks",
+      "On-path spoofing requires no network access at all",
+    ],
+    answer: 1,
+    explain: "A blind attacker is off-path and must guess sequence numbers and other values without seeing responses; an on-path (or MITM) attacker can observe the real traffic and craft precise forgeries.",
+  },
+  {
+    q: "What is TCP session hijacking?",
+    options: [
+      "Legitimately taking over an idle session with permission",
+      "Injecting forged packets into an already-established TCP connection by supplying valid sequence/acknowledgment numbers, taking over the session",
+      "Encrypting an existing TCP session",
+      "Blocking a TCP session from starting",
+    ],
+    answer: 1,
+    explain: "Session hijacking exploits knowledge (guessed or observed) of the correct sequence and acknowledgment numbers to inject packets that the receiving host accepts as legitimate continuation of an existing connection.",
+  },
+  {
+    q: "Why does predictable/sequential Initial Sequence Number (ISN) generation make session hijacking easier?",
+    options: [
+      "It doesn't affect hijacking at all",
+      "If an attacker can predict a future ISN pattern, they can craft valid-looking packets for a connection without needing to observe the real traffic directly (blind hijacking)",
+      "Predictable ISNs cause the connection to fail",
+      "It only affects UDP, not TCP",
+    ],
+    answer: 1,
+    explain: "If ISNs follow a guessable pattern, an off-path (blind) attacker can predict the sequence numbers needed to inject data into someone else's TCP session without ever seeing the actual traffic.",
+  },
+  {
+    q: "What is RST injection?",
+    options: [
+      "A method for restarting a router",
+      "Forging a TCP packet with the RST flag set and a valid/guessed sequence number to forcibly terminate someone else's TCP connection",
+      "A way to encrypt TCP resets",
+      "A DNS-based attack",
+    ],
+    answer: 1,
+    explain: "RST injection crafts a forged reset packet matching an existing connection's parameters, causing the victim's TCP stack to tear down the connection as if it were a legitimate reset.",
+  },
+  {
+    q: "What must an RST injection packet correctly match to be accepted by the target's TCP stack?",
+    options: [
+      "Only the destination MAC address",
+      "The correct source/destination IPs and ports (the 4-tuple), and a sequence number within the receiver's acceptance window",
+      "Only the TTL value",
+      "The DNS server's IP",
+    ],
+    answer: 1,
+    explain: "TCP validates incoming segments against the connection's known 4-tuple and checks that the sequence number falls within an acceptable window relative to the expected value — matching these is required for the forged RST to be accepted.",
+  },
+  {
+    q: "Why does a larger TCP receive window make RST injection and blind sequence-number attacks somewhat easier?",
+    options: [
+      "It doesn't affect these attacks",
+      "A larger window means a wider range of sequence numbers will be accepted as valid, reducing the number of guesses an attacker needs to succeed",
+      "Larger windows always disable encryption",
+      "Larger windows only apply to UDP",
+    ],
+    answer: 1,
+    explain: "TCP accepts sequence numbers within a window around the expected value; a larger window widens the range of guesses that will be accepted, making brute-force guessing more feasible.",
+  },
+  {
+    q: "How does randomizing Initial Sequence Numbers (ISNs) help defend against session hijacking and injection attacks?",
+    options: [
+      "It has no security benefit, only performance benefits",
+      "It removes the predictability that would let a blind attacker guess the correct sequence numbers needed to inject valid-looking packets",
+      "It automatically encrypts the connection",
+      "It prevents SYN flooding specifically, not hijacking",
+    ],
+    answer: 1,
+    explain: "Randomized ISNs mean an attacker without direct visibility into the traffic can't reliably predict the sequence numbers needed to forge acceptable packets.",
+  },
+  {
+    q: "How do TCP timestamps (as an option) marginally help with security, beyond their primary performance purpose?",
+    options: [
+      "They encrypt the TCP header",
+      "They add another value an attacker must correctly guess/match to have an injected packet accepted, raising the difficulty of blind attacks",
+      "They replace the need for sequence numbers entirely",
+      "They prevent all forms of IP spoofing",
+    ],
+    answer: 1,
+    explain: "While designed for round-trip-time estimation and protecting against wrapped sequence numbers, TCP timestamps add an extra value that must also be guessed correctly for some blind-injection techniques, adding a small extra hurdle.",
+  },
+  {
+    q: "Why does using TLS/encryption over a TCP connection help defend against session hijacking, even if an attacker successfully guesses sequence numbers?",
+    options: [
+      "TLS prevents sequence number guessing directly",
+      "Even with correct sequence numbers, injected data must also be properly encrypted/authenticated at the TLS layer, which the attacker cannot produce without the session keys",
+      "TLS disables TCP entirely",
+      "TLS makes SYN flooding impossible",
+    ],
+    answer: 1,
+    explain: "TLS adds a cryptographic layer on top of TCP — even if an attacker can inject TCP-layer packets with correct sequence numbers, they can't forge valid encrypted/authenticated TLS records without the session's keys.",
+  },
+  {
+    q: "In a packet capture, seeing an unusually high rate of SYN packets from many different (possibly spoofed) source IPs to one destination with almost no completed handshakes suggests what?",
+    options: ["A normal web server load spike", "A likely SYN flood attack", "A successful VPN connection", "A DNS cache refresh"],
+    answer: 1,
+    explain: "A high rate of incomplete handshakes from many sources is the classic signature of a SYN flood, particularly when the source addresses look implausible or spoofed.",
+  },
+  {
+    q: "Which of the following is a defense against SYN flooding that operates at the network/firewall level rather than the OS TCP stack?",
+    options: [
+      "SYN cookies",
+      "Rate-limiting or filtering excessive SYN traffic at a firewall/load balancer before it reaches the server",
+      "Randomizing DNS record TTLs",
+      "Disabling ARP",
+    ],
+    answer: 1,
+    explain: "Firewalls, load balancers, and dedicated anti-DDoS appliances can detect and rate-limit or filter abnormal SYN traffic before it ever reaches the vulnerable server's TCP stack.",
+  },
+  {
+    q: "What is the fundamental relationship between IP spoofing (Module 02/04) and SYN flooding?",
+    options: [
+      "They are unrelated techniques",
+      "SYN flooding commonly relies on IP spoofing to hide the attacker and to prevent legitimate hosts from tearing down the fake half-open connections",
+      "SYN flooding replaces the need for IP spoofing entirely",
+      "IP spoofing only works with UDP, so it can't be used in a SYN flood",
+    ],
+    answer: 1,
+    explain: "SYN flooding is a canonical use case for IP spoofing: forging the source address both conceals the attacker and prevents legitimate hosts at the spoofed addresses from resetting the bogus half-open connections.",
+  },
+  {
+    q: "What does 'blind hijacking' specifically require an attacker to successfully guess, since they cannot observe the real traffic?",
+    options: [
+      "Only the destination port",
+      "Both the correct sequence number and acknowledgment number expected by the receiving host",
+      "The victim's password",
+      "The DNS server's IP address",
+    ],
+    answer: 1,
+    explain: "Without visibility into the actual traffic, a blind hijacker must correctly guess (or predict from a pattern) both the sequence and acknowledgment numbers the connection currently expects.",
+  },
+  {
+    q: "Which combination of defenses provides the strongest practical protection against the attacks in this module (SYN flood, spoofing, hijacking, RST injection)?",
+    options: [
+      "SYN cookies alone are sufficient for everything",
+      "SYN cookies (for flooding) + randomized ISNs (for hijacking/injection) + encryption like TLS (for confidentiality/integrity even if injection succeeds at the TCP layer)",
+      "Disabling TCP entirely",
+      "Using only UDP for all applications",
+    ],
+    answer: 1,
+    explain: "These defenses address different layers of the problem: SYN cookies protect connection setup, randomized ISNs make blind attacks harder, and TLS protects data even if lower-layer forgery is attempted.",
+  },
+];

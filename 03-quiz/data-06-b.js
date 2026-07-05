@@ -1,0 +1,208 @@
+// Module 06 — DNS & DNS Security (expansion pool)
+QUESTIONS["06"].push(
+  {
+    q: "What does a DNS 'recursive resolver' do that an authoritative server does not?",
+    options: [
+      "It stores the final answer permanently",
+      "It performs the full lookup process on behalf of a client, querying root, TLD, and authoritative servers as needed",
+      "It only responds to queries about its own domain",
+      "It assigns IP addresses via DHCP",
+    ],
+    answer: 1,
+    explain: "A recursive resolver does the legwork of walking the DNS hierarchy so the client doesn't have to, while an authoritative server only answers for the specific zone it's responsible for.",
+  },
+  {
+    q: "What does a DNS root server actually do when queried for a specific domain like 'example.com'?",
+    options: [
+      "Returns the final IP address directly",
+      "Refers the resolver to the appropriate TLD server (e.g., for .com), since root servers don't store full domain records",
+      "Blocks the query",
+      "Returns a cached copy of the whole internet's DNS records",
+    ],
+    answer: 1,
+    explain: "Root servers redirect queries to the relevant TLD server rather than storing full records for every domain themselves.",
+  },
+  {
+    q: "What is the TTL (Time To Live) field in a DNS record used for?",
+    options: [
+      "Limiting how many hops a DNS query can take",
+      "Specifying how long a resolver may cache the record before re-querying for a fresh answer",
+      "Encrypting the DNS response",
+      "Identifying the record's owner",
+    ],
+    answer: 1,
+    explain: "TTL tells caching resolvers how long they can safely reuse a cached answer before it's considered stale and needs to be re-fetched.",
+  },
+  {
+    q: "Why does a very low DNS TTL make DNS rebinding attacks easier?",
+    options: [
+      "It doesn't affect rebinding at all",
+      "A low TTL lets an attacker quickly change what IP a domain resolves to, switching victims from an attacker server to an internal target shortly after the initial connection",
+      "Low TTLs disable DNS caching entirely",
+      "Low TTLs only affect TXT records",
+    ],
+    answer: 1,
+    explain: "DNS rebinding relies on being able to quickly swap the IP a domain points to; a very short TTL is what makes that rapid switch practical.",
+  },
+  {
+    q: "In DNS packet structure, what does the 'Additional' section typically contain?",
+    options: [
+      "The original question only",
+      "Extra helpful records, such as IP addresses for name servers mentioned in the Authority section",
+      "A list of DNS server passwords",
+      "Only error codes",
+    ],
+    answer: 1,
+    explain: "The Additional section often supplies helpful supporting records (like the IPs of name servers referenced elsewhere in the response) to save the resolver an extra lookup.",
+  },
+  {
+    q: "Why is the Kaminsky attack considered more dangerous than simple local cache poisoning?",
+    options: [
+      "It requires physical access to the server",
+      "It can inject a fake NS (name server) record, effectively hijacking an entire domain's resolution rather than just one hostname's record",
+      "It only works on IPv6 networks",
+      "It doesn't involve DNS at all",
+    ],
+    answer: 1,
+    explain: "By targeting the Authority section with a fake NS record, a successful Kaminsky-style attack can redirect resolution for an entire domain, not just a single cached hostname.",
+  },
+  {
+    q: "What two values must an attacker correctly guess to successfully inject a forged DNS response in a Kaminsky-style attack?",
+    options: [
+      "The victim's MAC address and IP address",
+      "The transaction ID and (on modern systems) the source port of the outgoing query",
+      "The DNS server's admin password",
+      "The TTL and the record type",
+    ],
+    answer: 1,
+    explain: "A forged response must match the query's transaction ID and destination (the resolver's source port for that query) to be accepted as legitimate.",
+  },
+  {
+    q: "Why does randomizing the source port of outgoing DNS queries (in addition to the transaction ID) significantly raise the difficulty of cache poisoning?",
+    options: [
+      "It doesn't help at all",
+      "It multiplies the number of values an attacker must correctly guess simultaneously, making a successful blind race dramatically less likely",
+      "It only affects TCP-based DNS",
+      "It disables DNS caching",
+    ],
+    answer: 1,
+    explain: "Combining a random transaction ID with a random source port multiplies the guess-space an attacker must correctly hit within the response race window.",
+  },
+  {
+    q: "What is DNS rebinding fundamentally exploiting a weakness in?",
+    options: [
+      "The DNS packet format itself",
+      "The browser's Same-Origin Policy, which checks the domain name but not whether the underlying IP address has changed",
+      "TCP handshake sequence numbers",
+      "TLS certificate validation",
+    ],
+    answer: 1,
+    explain: "The Same-Origin Policy trusts a domain name as the basis of 'same origin,' without verifying the IP address hasn't silently changed underneath that name.",
+  },
+  {
+    q: "In a DNS rebinding attack, what does the attacker typically gain access to after the rebind occurs?",
+    options: [
+      "The victim's browser history only",
+      "Internal network services (e.g., an internal IoT device or admin panel) that would normally be unreachable from the public internet",
+      "The victim's DNS server credentials",
+      "Root access to the victim's operating system directly",
+    ],
+    answer: 1,
+    explain: "By rebinding a trusted domain to an internal IP, the attacker's malicious JavaScript (still considered 'same origin') can now send requests to normally-unreachable internal services.",
+  },
+  {
+    q: "What kind of DNS attack specifically aims to overwhelm a DNS server so it cannot respond to legitimate queries?",
+    options: ["Cache poisoning", "A Denial-of-Service (DoS) attack on DNS", "DNS rebinding", "Zone transfer abuse"],
+    answer: 1,
+    explain: "A DoS attack on DNS floods a server with excessive queries, exhausting its resources and preventing it from serving legitimate requests.",
+  },
+  {
+    q: "How does a DNS amplification attack achieve a larger impact than a simple direct flood?",
+    options: [
+      "It encrypts the victim's traffic",
+      "A small spoofed request triggers a much larger DNS response sent to the victim, multiplying the attacker's effective bandwidth against the target",
+      "It only targets a single specific record type",
+      "It requires no spoofing at all",
+    ],
+    answer: 1,
+    explain: "By spoofing the victim's address in a query designed to elicit a large response, the attacker turns open resolvers into unwitting amplifiers, sending far more traffic at the victim than the attacker directly generated.",
+  },
+  {
+    q: "What made the 2016 Dyn DNS provider attack especially significant?",
+    options: [
+      "It was the first-ever DNS query in history",
+      "A massive DDoS attack using an IoT botnet (Mirai) against a major DNS provider disrupted access to numerous major websites (Twitter, GitHub, and others) simultaneously",
+      "It only affected a single small website",
+      "It was caused by a misconfigured firewall, not an attack",
+    ],
+    answer: 1,
+    explain: "The Dyn attack demonstrated how disrupting a widely-relied-upon DNS provider can cascade into outages for many unrelated major sites that depend on it.",
+  },
+  {
+    q: "Which defense mechanism is designed to cryptographically verify that a DNS response hasn't been forged or tampered with?",
+    options: ["DHCP snooping", "DNSSEC (DNS Security Extensions)", "NAT", "Port security"],
+    answer: 1,
+    explain: "DNSSEC adds cryptographic signatures to DNS records, allowing resolvers to verify authenticity and reject forged/tampered responses.",
+  },
+  {
+    q: "What is 'anycast DNS' and how does it help defend against DoS attacks on DNS infrastructure?",
+    options: [
+      "A method of encrypting DNS queries",
+      "Announcing the same DNS server IP from multiple physical locations, distributing query load globally and absorbing attack traffic across many sites",
+      "A DNS record type used only for mail servers",
+      "A way to disable DNS caching",
+    ],
+    answer: 1,
+    explain: "Anycast lets multiple geographically distributed servers share one IP address, spreading both legitimate and attack traffic across many locations rather than overwhelming a single point.",
+  },
+  {
+    q: "Why do public DNS resolvers being left 'open' (answering recursive queries from any source on the internet) pose a security risk?",
+    options: [
+      "Open resolvers cannot resolve any domains",
+      "They can be abused as amplifiers in DNS amplification/reflection DDoS attacks against third-party victims",
+      "Open resolvers are always faster",
+      "They automatically leak DNSSEC keys",
+    ],
+    answer: 1,
+    explain: "Open resolvers that respond to anyone are a favorite tool for amplification attacks — the attacker spoofs the victim's address and lets the open resolver's (potentially large) response flood the victim.",
+  },
+  {
+    q: "In the DNS query process, what does a TLD server do when queried for 'example.com'?",
+    options: [
+      "Provides the final website content",
+      "Refers the resolver to the authoritative name server(s) responsible for the example.com zone",
+      "Blocks queries for unregistered domains",
+      "Assigns a new IP address to the domain",
+    ],
+    answer: 1,
+    explain: "The TLD (e.g., .com) server's job is to point the resolver toward the correct authoritative server for the specific second-level domain, not to answer the query itself.",
+  },
+  {
+    q: "What record type would an authoritative DNS server return to answer a standard request for a domain's IPv4 address?",
+    options: ["MX", "A", "TXT", "CNAME only"],
+    answer: 1,
+    explain: "An 'A' record maps a hostname to an IPv4 address; this is the standard record type resolved for typical web-browsing lookups.",
+  },
+  {
+    q: "Why do 'fake records in a legitimate-looking response' attacks specifically target the Authority and Additional sections rather than just the Answer section?",
+    options: [
+      "Those sections are always ignored by resolvers",
+      "Resolvers commonly cache Authority and Additional records too, so injecting fake entries there can quietly redirect an entire domain's future resolution, not just the one queried hostname",
+      "Only the Answer section can be forged",
+      "Authority records cannot contain IP addresses",
+    ],
+    answer: 1,
+    explain: "Because resolvers often trust and cache the Authority/Additional data alongside the Answer, poisoning those sections has a broader, more persistent effect than poisoning a single Answer record.",
+  },
+  {
+    q: "What is the primary defense against a resolver being tricked by unsolicited/injected records, beyond port and transaction ID randomization?",
+    options: [
+      "Disabling DNS entirely",
+      "DNSSEC validation, which cryptographically verifies the authenticity of records regardless of whether an attacker won a blind guessing race",
+      "Using only IPv6",
+      "Reducing the TTL to zero for all records",
+    ],
+    answer: 1,
+    explain: "DNSSEC provides a cryptographic guarantee of authenticity that doesn't depend on the attacker failing to guess a random value — a properly validated forged response will simply fail signature verification.",
+  },
+);

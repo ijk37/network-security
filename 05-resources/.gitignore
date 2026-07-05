@@ -1,0 +1,6 @@
+# This folder holds local, copyrighted instructor material (slides, homework
+# write-ups, lab screenshots, datasets, scripts). None of it is published —
+# only README.md is committed and built into the site.
+*
+!.gitignore
+!README.md

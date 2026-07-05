@@ -1,0 +1,223 @@
+// Module 08 — VPN & Secure Tunneling
+QUESTIONS["08"] = [
+  {
+    q: "What is the primary purpose of a VPN?",
+    options: [
+      "To increase internet speed",
+      "To extend a private network over a public network (like the internet) while encrypting the traffic in transit",
+      "To replace DNS servers",
+      "To block all outbound traffic",
+    ],
+    answer: 1,
+    explain: "A VPN creates an encrypted tunnel so traffic can traverse an untrusted public network while behaving as if it were on a private network.",
+  },
+  {
+    q: "What is a site-to-site VPN typically used for?",
+    options: [
+      "Connecting a single remote laptop to a company network",
+      "Connecting two entire office networks (e.g., branch offices) together over the internet",
+      "Blocking traffic between two networks",
+      "Providing public Wi-Fi",
+    ],
+    answer: 1,
+    explain: "Site-to-site VPNs link whole networks (e.g., two branch office LANs) via gateway devices, rather than individual client devices.",
+  },
+  {
+    q: "What is a remote-access VPN typically used for?",
+    options: [
+      "Connecting two data centers",
+      "Letting an individual remote user's device securely connect into a private network from anywhere",
+      "Replacing a company's internal DNS",
+      "Load-balancing web traffic",
+    ],
+    answer: 1,
+    explain: "Remote-access VPNs let individual users (e.g., employees working from home) securely reach internal resources as if they were on the local network.",
+  },
+  {
+    q: "What does AH (Authentication Header) provide in the IPsec suite?",
+    options: [
+      "Encryption only, no integrity checking",
+      "Integrity and authentication, but NOT confidentiality/encryption",
+      "Both encryption and authentication",
+      "Only key exchange",
+    ],
+    answer: 1,
+    explain: "AH verifies the packet wasn't tampered with and confirms the sender's authenticity, but does not encrypt the payload at all.",
+  },
+  {
+    q: "What does ESP (Encapsulating Security Payload) provide that AH does not?",
+    options: [
+      "Nothing extra — they are identical",
+      "Confidentiality (encryption), in addition to integrity/authentication",
+      "DNS resolution",
+      "Faster routing",
+    ],
+    answer: 1,
+    explain: "ESP encrypts the payload for confidentiality, and (when configured, which is standard) also provides integrity/authentication — making it the more commonly used IPsec protocol.",
+  },
+  {
+    q: "What is a Security Association (SA) in IPsec?",
+    options: [
+      "A physical VPN appliance",
+      "An agreed-upon set of security parameters (algorithms, keys, etc.) between two parties for a given IPsec connection",
+      "A type of firewall rule",
+      "A DNS record",
+    ],
+    answer: 1,
+    explain: "An SA defines the specific cryptographic parameters (algorithms, keys, lifetimes) that both ends of an IPsec connection have agreed to use.",
+  },
+  {
+    q: "What is IKE (Internet Key Exchange) used for in IPsec?",
+    options: [
+      "Encrypting the actual data payload",
+      "Negotiating and establishing the Security Associations and cryptographic keys used by AH/ESP",
+      "Assigning IP addresses via DHCP",
+      "Resolving domain names",
+    ],
+    answer: 1,
+    explain: "IKE handles the key-negotiation phase, setting up the shared keys and parameters (often using Diffie-Hellman) before AH/ESP can actually protect traffic.",
+  },
+  {
+    q: "In IPsec tunnel mode, what happens to the original IP header?",
+    options: [
+      "It's discarded entirely",
+      "The entire original packet, including its IP header, is encrypted and encapsulated inside a new outer IP packet",
+      "It's left completely unencrypted and visible",
+      "It's replaced with a DNS record",
+    ],
+    answer: 1,
+    explain: "Tunnel mode wraps the whole original packet (header and payload) inside a new packet, hiding the original addressing from anyone observing the public path.",
+  },
+  {
+    q: "In IPsec transport mode, what stays visible in plaintext?",
+    options: [
+      "Nothing at all is visible",
+      "The original IP header remains visible; only the payload (and inner headers) are protected",
+      "The entire packet is always encrypted, including headers",
+      "Only the destination MAC address",
+    ],
+    answer: 1,
+    explain: "Transport mode protects the payload but leaves the original IP header exposed, since it's designed for direct host-to-host communication where hiding the endpoints isn't the goal.",
+  },
+  {
+    q: "Why is tunnel mode the standard choice for site-to-site VPNs?",
+    options: [
+      "Transport mode is always faster",
+      "Tunnel mode's new outer header lets private, non-routable internal addresses be wrapped inside a publicly-routable packet between the gateways",
+      "Tunnel mode doesn't require any encryption",
+      "Site-to-site VPNs cannot use IPsec at all",
+    ],
+    answer: 1,
+    explain: "Private internal addresses aren't routable on the public internet; tunnel mode solves this by wrapping them inside a new packet addressed between the gateways' public IPs.",
+  },
+  {
+    q: "What is WireGuard, in relation to VPN technologies?",
+    options: [
+      "A firewall product",
+      "A modern, lightweight VPN protocol/implementation known for simplicity and strong default cryptography",
+      "A type of DNS server",
+      "A hardware VPN appliance only",
+    ],
+    answer: 1,
+    explain: "WireGuard is a relatively modern VPN technology praised for its small codebase, simplicity, and strong default cryptographic choices compared to older VPN protocols.",
+  },
+  {
+    q: "What authentication approach does WireGuard commonly use between peers?",
+    options: [
+      "Username/password only",
+      "Public-key cryptography, where each peer has a public/private key pair exchanged in advance",
+      "No authentication at all",
+      "Shared secret words spoken aloud",
+    ],
+    answer: 1,
+    explain: "WireGuard peers authenticate each other using pre-shared public keys, similar in spirit to how SSH key-based authentication works.",
+  },
+  {
+    q: "What is 'split tunneling' in a VPN configuration?",
+    options: [
+      "Sending all traffic through the VPN tunnel with no exceptions",
+      "Routing only some traffic (e.g., to the corporate network) through the VPN tunnel, while other traffic (e.g., general internet browsing) goes directly",
+      "Splitting one VPN connection into two separate tunnels for redundancy",
+      "A method for compressing VPN traffic",
+    ],
+    answer: 1,
+    explain: "Split tunneling selectively routes only certain destinations through the VPN, letting other traffic bypass it entirely for convenience/performance.",
+  },
+  {
+    q: "What is the main security tradeoff of split tunneling compared to full tunneling?",
+    options: [
+      "Split tunneling is always more secure",
+      "Split tunneling creates a bridge between the trusted VPN-protected network and the user's potentially less-trusted direct internet connection, on the same device",
+      "Split tunneling encrypts more traffic than full tunneling",
+      "There is no meaningful tradeoff",
+    ],
+    answer: 1,
+    explain: "Because the same device handles both protected and unprotected traffic, split tunneling can create an unintended path for an attacker on the unprotected side to potentially reach the trusted network through the device.",
+  },
+  {
+    q: "What is a 'DNS leak' in the context of VPN usage?",
+    options: [
+      "The VPN encrypting DNS queries too strongly",
+      "DNS queries being sent outside the encrypted VPN tunnel (e.g., to the local ISP's resolver) even while other traffic goes through the VPN, revealing browsing activity",
+      "A VPN server publishing its own DNS records",
+      "A method for speeding up DNS resolution",
+    ],
+    answer: 1,
+    explain: "A DNS leak happens when DNS queries bypass the VPN tunnel and go directly to a local/ISP resolver, potentially revealing which sites a user is visiting despite the VPN otherwise being active.",
+  },
+  {
+    q: "What does a VPN client 'kill switch' feature do?",
+    options: [
+      "Speeds up the VPN connection",
+      "Blocks all network traffic if the VPN connection drops unexpectedly, preventing traffic from accidentally going out unprotected",
+      "Terminates the VPN server remotely",
+      "Automatically reconnects to a different VPN provider",
+    ],
+    answer: 1,
+    explain: "A kill switch prevents the 'fail-open' scenario where, if the VPN tunnel drops, traffic would otherwise silently fall back to the regular unprotected connection.",
+  },
+  {
+    q: "Why does a VPN alone not replace the need for endpoint security?",
+    options: [
+      "VPNs make endpoint security unnecessary entirely",
+      "A VPN protects data while it's in transit over the network, but it does nothing to protect against malware, misconfigured devices, or compromised endpoints themselves",
+      "VPNs automatically scan for viruses",
+      "VPNs replace firewalls entirely",
+    ],
+    answer: 1,
+    explain: "A VPN secures the communication channel, not the endpoints — a compromised device connected via VPN is still compromised, just communicating over an encrypted path.",
+  },
+  {
+    q: "Which combination correctly matches the standard configuration for a typical site-to-site VPN needing confidentiality and integrity?",
+    options: [
+      "AH in transport mode",
+      "ESP in tunnel mode",
+      "AH in tunnel mode",
+      "No IPsec protocol is needed for site-to-site VPNs",
+    ],
+    answer: 1,
+    explain: "ESP provides both confidentiality and integrity, and tunnel mode is required to bridge private, non-routable networks over the public internet — together, ESP + tunnel mode is the standard site-to-site configuration.",
+  },
+  {
+    q: "What could cause a VPN to provide a false sense of security if it's misconfigured to allow weak encryption algorithms?",
+    options: [
+      "Weak algorithms have no practical impact on VPN security",
+      "An attacker capable of breaking or exploiting weaknesses in the outdated algorithm could potentially decrypt or tamper with the supposedly protected traffic",
+      "Misconfiguration only affects VPN speed, not security",
+      "VPNs cannot be configured with weak algorithms at all",
+    ],
+    answer: 1,
+    explain: "Just like any cryptographic system, a VPN configured to allow outdated or weak ciphers loses much of its protective value regardless of the underlying protocol's design.",
+  },
+  {
+    q: "What is the relationship between a VPN's encryption and the cryptography concepts from Module 07?",
+    options: [
+      "VPNs don't use any cryptography from Module 07",
+      "VPNs rely directly on symmetric encryption for bulk traffic, asymmetric/Diffie-Hellman key exchange for establishing session keys, and certificates for authentication — all covered in Module 07",
+      "VPNs use a completely separate, unrelated form of encryption",
+      "VPNs only use hashing, never encryption",
+    ],
+    answer: 1,
+    explain: "VPN protocols like IPsec and WireGuard build directly on the fundamentals from Module 07: key exchange (Diffie-Hellman), symmetric encryption for the actual data, and often certificates or public keys for authentication.",
+  },
+];

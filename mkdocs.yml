@@ -1,0 +1,225 @@
+site_name: Network Security
+site_description: Network security course notes, quizzes, exercises, projects, and resources.
+site_author: Jahid
+site_url: https://ijk37.com/network-security/
+
+repo_name: ijk37/network-security
+repo_url: https://github.com/ijk37/network-security
+edit_uri: edit/main/
+
+docs_dir: .
+site_dir: ../network-security-site
+use_directory_urls: false
+exclude_docs: |
+  mkdocs.yml
+  requirements.txt
+  .gitignore
+  .claude/**
+  .git/**
+  05-resources/**
+  !05-resources/README.md
+  tools/**
+  assets/site_design.md
+  01-notes.md
+  02-exercises.md
+  03-quiz.md
+  04-projects.md
+
+theme:
+  name: material
+  custom_dir: overrides
+  logo: assets/images/network-logo.svg
+  favicon: assets/images/favicon.svg
+  language: en
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  font:
+    text: Inter
+    code: JetBrains Mono
+  features:
+    - announce.dismiss
+    - content.action.edit
+    - content.code.copy
+    - content.code.select
+    - content.tabs.link
+    - navigation.footer
+    - navigation.indexes
+    - navigation.instant
+    - navigation.instant.prefetch
+    - navigation.path
+    - navigation.top
+    - search.highlight
+    - search.share
+    - search.suggest
+    - toc.follow
+
+plugins:
+  - same-dir
+  - search
+  - callouts
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.blocks.caption
+  - pymdownx.caret
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.snippets
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tilde
+
+extra_css:
+  - assets/stylesheets/extra.css
+
+extra_javascript:
+  - assets/javascripts/extra.js
+
+extra:
+  generator: false
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/ijk37/network-security
+      name: GitHub repository
+
+not_in_nav: |
+  README.md
+
+nav:
+  - Home: index.md
+  - Notes:
+      - Overview: 01-notes/README.md
+      - "Module 01: Foundations of Network Security":
+          - "What Is Network Security?": 01-notes/01-01-what-is-network-security.md
+          - "OSI Model Recap": 01-notes/01-02-osi-model-recap.md
+          - "TCP/IP Model & Encapsulation": 01-notes/01-03-tcpip-model-and-encapsulation.md
+          - "IPv4 Addressing Basics": 01-notes/01-04-ipv4-addressing-basics.md
+          - "IPv4 Subnetting & CIDR": 01-notes/01-05-ipv4-subnetting-and-cidr.md
+          - "IPv6 Basics & Security": 01-notes/01-06-ipv6-basics-and-security.md
+          - "Network Hardware & Attack Surface": 01-notes/01-07-network-hardware-and-attack-surface.md
+      - "Module 02: TCP/IP Protocols & Packet Analysis":
+          - "TCP Fundamentals & 3-Way Handshake": 01-notes/02-01-tcp-fundamentals-and-handshake.md
+          - "TCP Flags, Sequence & Ack Numbers": 01-notes/02-02-tcp-flags-sequence-and-ack.md
+          - "UDP & Connectionless Protocols": 01-notes/02-03-udp-and-connectionless-protocols.md
+          - "Ports, Sockets & Services": 01-notes/02-04-ports-sockets-and-services.md
+          - "Reading Packets (Wireshark/tcpdump)": 01-notes/02-05-reading-packets-wireshark-tcpdump.md
+          - "IP Spoofing Fundamentals": 01-notes/02-06-ip-spoofing-fundamentals.md
+      - "Module 03: Sniffing, Spoofing & MITM":
+          - "Packet Sniffing Basics": 01-notes/03-01-packet-sniffing-basics.md
+          - "Sniffing Tools (Scapy/tcpdump)": 01-notes/03-02-sniffing-tools-scapy-tcpdump.md
+          - "ARP Protocol Recap": 01-notes/03-03-arp-protocol-recap.md
+          - "ARP Spoofing Attacks": 01-notes/03-04-arp-spoofing-attacks.md
+          - "MITM Attacks & Defenses": 01-notes/03-05-mitm-attacks-and-defenses.md
+      - "Module 04: TCP/IP Attacks":
+          - "TCP SYN Flooding": 01-notes/04-01-tcp-syn-flooding.md
+          - "IP Spoofing in Attacks": 01-notes/04-02-ip-spoofing-in-attacks.md
+          - "TCP Session Hijacking": 01-notes/04-03-tcp-session-hijacking.md
+          - "RST Injection": 01-notes/04-04-rst-injection.md
+          - "Mitigations (SYN Cookies & Randomization)": 01-notes/04-05-mitigations-syn-cookies-and-randomization.md
+      - "Module 05: Firewalls & Access Control":
+          - "Firewall Concepts & History": 01-notes/05-01-firewall-concepts-and-history.md
+          - "Packet-Filtering Firewalls": 01-notes/05-02-packet-filtering-firewalls.md
+          - "Stateful Firewalls": 01-notes/05-03-stateful-firewalls.md
+          - "Proxy & Next-Gen Firewalls": 01-notes/05-04-proxy-and-next-gen-firewalls.md
+          - "iptables Fundamentals": 01-notes/05-05-iptables-fundamentals.md
+          - "Writing iptables Rules": 01-notes/05-06-writing-iptables-rules.md
+          - "ACLs, DMZ & Segmentation": 01-notes/05-07-acls-dmz-and-segmentation.md
+          - "Firewall Limitations & Evasion": 01-notes/05-08-firewall-limitations-and-evasion.md
+      - "Module 06: DNS & DNS Security":
+          - "DNS Infrastructure": 01-notes/06-01-dns-infrastructure.md
+          - "DNS Query Process": 01-notes/06-02-dns-query-process.md
+          - "DNS Packet Construction": 01-notes/06-03-dns-packet-construction.md
+          - "DNS Attack Overview": 01-notes/06-04-dns-attack-overview.md
+          - "DNS Cache Poisoning": 01-notes/06-05-dns-cache-poisoning.md
+          - "Kaminsky Attack": 01-notes/06-06-kaminsky-attack.md
+          - "Fake Records in Legitimate Response": 01-notes/06-07-fake-records-in-legitimate-response.md
+          - "DNS Rebinding Attack": 01-notes/06-08-dns-rebinding-attack.md
+          - "DoS Attacks on DNS": 01-notes/06-09-dos-attacks-on-dns.md
+      - "Module 07: Cryptography Fundamentals":
+          - "Why Cryptography Matters": 01-notes/07-01-why-cryptography-matters.md
+          - "Symmetric Encryption Basics": 01-notes/07-02-symmetric-encryption-basics.md
+          - "AES & Block Cipher Modes": 01-notes/07-03-aes-and-block-cipher-modes.md
+          - "Asymmetric Encryption (RSA)": 01-notes/07-04-asymmetric-encryption-rsa.md
+          - "Diffie-Hellman Key Exchange": 01-notes/07-05-diffie-hellman-key-exchange.md
+          - "Hashing & Message Integrity": 01-notes/07-06-hashing-and-message-integrity.md
+          - "Digital Signatures": 01-notes/07-07-digital-signatures.md
+          - "Digital Certificates & PKI": 01-notes/07-08-digital-certificates-and-pki.md
+      - "Module 08: VPN & Secure Tunneling":
+          - "VPN Concepts & Types": 01-notes/08-01-vpn-concepts-and-types.md
+          - "IPsec Fundamentals": 01-notes/08-02-ipsec-fundamentals.md
+          - "Tunnel vs. Transport Mode": 01-notes/08-03-tunnel-vs-transport-mode.md
+          - "Building a VPN Tunnel": 01-notes/08-04-building-a-vpn-tunnel.md
+          - "Split Tunneling & Configuration": 01-notes/08-05-split-tunneling-and-configuration.md
+          - "VPN Attacks & Weaknesses": 01-notes/08-06-vpn-attacks-and-weaknesses.md
+      - "Module 09: TLS/SSL & Secure Communication":
+          - "TLS History & Versions": 01-notes/09-01-tls-history-and-versions.md
+          - "The TLS Handshake": 01-notes/09-02-tls-handshake-walkthrough.md
+          - "Cipher Suites": 01-notes/09-03-cipher-suites.md
+          - "Certificates in Practice": 01-notes/09-04-certificates-in-practice.md
+          - "Common TLS Attacks": 01-notes/09-05-common-tls-attacks.md
+          - "TLS Best Practices & HTTPS": 01-notes/09-06-tls-best-practices-and-https.md
+      - "Module 10: Intrusion Detection & ML for Security":
+          - "IDS/IPS Concepts": 01-notes/10-01-ids-ips-concepts.md
+          - "NIDS vs. HIDS": 01-notes/10-02-nids-vs-hids.md
+          - "Intro to ML for Security": 01-notes/10-03-intro-to-ml-for-security.md
+          - "Feature Engineering (NSL-KDD)": 01-notes/10-04-feature-engineering-nsl-kdd.md
+          - "SVMs for Classification": 01-notes/10-05-svm-for-classification.md
+          - "Building & Training the IDS Model": 01-notes/10-06-building-and-training-the-ids-model.md
+          - "Evaluating Detection Models": 01-notes/10-07-evaluating-detection-models.md
+  - Exercises:
+      - Overview: 02-exercises/README.md
+      - "Module 01": [ 02-exercises/01-01-exercise.md, 02-exercises/01-02-exercise.md, 02-exercises/01-03-exercise.md ]
+      - "Module 02": [ 02-exercises/02-01-exercise.md, 02-exercises/02-02-exercise.md, 02-exercises/02-03-exercise.md ]
+      - "Module 03": [ 02-exercises/03-01-exercise.md, 02-exercises/03-02-exercise.md ]
+      - "Module 04": [ 02-exercises/04-01-exercise.md, 02-exercises/04-02-exercise.md, 02-exercises/04-03-exercise.md ]
+      - "Module 05": [ 02-exercises/05-01-exercise.md, 02-exercises/05-02-exercise.md, 02-exercises/05-03-exercise.md, 02-exercises/05-04-exercise.md ]
+      - "Module 06": [ 02-exercises/06-01-exercise.md, 02-exercises/06-02-exercise.md, 02-exercises/06-03-exercise.md ]
+      - "Module 07": [ 02-exercises/07-01-exercise.md, 02-exercises/07-02-exercise.md, 02-exercises/07-03-exercise.md, 02-exercises/07-04-exercise.md ]
+      - "Module 08": [ 02-exercises/08-01-exercise.md, 02-exercises/08-02-exercise.md ]
+      - "Module 09": [ 02-exercises/09-01-exercise.md, 02-exercises/09-02-exercise.md, 02-exercises/09-03-exercise.md ]
+      - "Module 10": [ 02-exercises/10-01-exercise.md, 02-exercises/10-02-exercise.md, 02-exercises/10-03-exercise.md ]
+  - Quiz: 03-quiz/index.html
+  - Projects:
+      - Overview: 04-projects/README.md
+      - "Packet Sniffing & ARP Spoofing Lab": 04-projects/01-sniffing-arp-spoofing-lab/README.md
+      - "TCP/IP Attack Lab": 04-projects/02-tcp-ip-attack-lab/README.md
+      - "Firewall Configuration Lab": 04-projects/03-firewall-configuration-lab/README.md
+      - "DNS Cache-Poisoning Attack Lab": 04-projects/04-dns-cache-poisoning-lab/README.md
+      - "VPN Tunnel Setup Project": 04-projects/05-vpn-tunnel-setup/README.md
+      - "TLS/HTTPS Certificate Deployment": 04-projects/06-tls-https-deployment/README.md
+      - "ML-Based Intrusion Detection System": 04-projects/07-ml-based-intrusion-detection/README.md
+      - "Capstone: Secure Network Design": 04-projects/08-capstone-secure-network-design/README.md
+  - "Resources": 05-resources/README.md

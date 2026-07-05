@@ -1,0 +1,15 @@
+__pycache__
+.claude
+.git
+.Rhistory
+**/desktop.ini
+*.pptx
+*.pdf
+*.docx
+*.ppt
+*.pkt
+*.pka
+
+# MkDocs build output
+_site/
+/site/
